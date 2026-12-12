@@ -1,0 +1,7 @@
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#eff6ff;color:#172554}
+header{background:#1d4ed8;color:#fff;padding:22px 28px;display:flex;gap:16px;align-items:center}.logo{width:52px;height:52px;background:#fff;border-radius:12px;padding:6px}
+h1{margin:0}header p{margin:4px 0;color:#bfdbfe}main{max-width:980px;margin:24px auto;padding:0 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}.card{background:#fff;border:1px solid #bfdbfe;border-top:5px solid #2563eb;border-radius:10px;padding:18px}
+input{width:100%;padding:11px;margin:6px 0 12px;border:1px solid #93c5fd;border-radius:6px;font-size:16px}
+.result{font-size:24px;font-weight:700;color:#1d4ed8;min-height:32px}.formula{color:#475569;font-size:13px}button{background:#1d4ed8;color:#fff;border:0;padding:10px 16px;border-radius:6px;cursor:pointer}
+footer{text-align:center;padding:24px;color:#475569}li{margin:7px 0}

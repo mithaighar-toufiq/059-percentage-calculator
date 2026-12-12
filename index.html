@@ -1,13 +1,5 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>#59 Percentage Calculator — Beginner</title><style>
-*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#eff6ff;color:#172554}
-header{background:#1d4ed8;color:#fff;padding:22px 28px;display:flex;gap:16px;align-items:center}.logo{width:52px;height:52px;background:#fff;border-radius:12px;padding:6px}
-h1{margin:0}header p{margin:4px 0;color:#bfdbfe}main{max-width:980px;margin:24px auto;padding:0 16px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}.card{background:#fff;border:1px solid #bfdbfe;border-top:5px solid #2563eb;border-radius:10px;padding:18px}
-input{width:100%;padding:11px;margin:6px 0 12px;border:1px solid #93c5fd;border-radius:6px;font-size:16px}
-.result{font-size:24px;font-weight:700;color:#1d4ed8;min-height:32px}.formula{color:#475569;font-size:13px}button{background:#1d4ed8;color:#fff;border:0;padding:10px 16px;border-radius:6px;cursor:pointer}
-footer{text-align:center;padding:24px;color:#475569}li{margin:7px 0}
-</style></head><body>
+<title>#59 Percentage Calculator — Beginner</title><link rel="stylesheet" href="style.css"></head><body>
 <header><svg class="logo" viewBox="0 0 64 64"><circle cx="20" cy="20" r="9" fill="none" stroke="#1d4ed8" stroke-width="5"/><circle cx="44" cy="44" r="9" fill="none" stroke="#f59e0b" stroke-width="5"/><line x1="48" y1="12" x2="16" y2="52" stroke="#172554" stroke-width="5"/></svg>
 <div><h1>#59 Percentage Calculator</h1><p>Beginner &middot; Live results as you type</p></div></header>
 <main><div class="grid">
@@ -18,23 +10,5 @@ footer{text-align:center;padding:24px;color:#475569}li{margin:7px 0}
 <section class="card"><h2>Discount + Tax Helper</h2><label>Price (₹)<input id="e1" type="number" value="1000"></label><label>Discount %<input id="e2" type="number" value="20"></label><label>Tax % on discounted price<input id="e3" type="number" value="18"></label><div class="result" id="r5"></div><p class="formula" id="r5detail"></p></section>
 <section class="card"><h2>History</h2><ul id="history"></ul><button id="save">Save Current Results</button> <button id="clear">Clear</button><p id="msg"></p></section>
 </div></main><footer>Built by MITHAIGHAR TOUFIQ</footer>
-<script>
-const $=id=>document.getElementById(id);const fmt=n=>Number.isFinite(n)?(+n.toFixed(4)).toLocaleString("en-IN"):"—";
-function num(id){const v=parseFloat($(id).value);return Number.isFinite(v)?v:NaN;}
-function calc(){
- const a1=num("a1"),a2=num("a2");$("r1").textContent=(isNaN(a1)||isNaN(a2))?"Enter both numbers":fmt(a1/100*a2);
- const b1=num("b1"),b2=num("b2");$("r2").textContent=(isNaN(b1)||isNaN(b2))?"Enter both numbers":(b2===0?"Cannot divide by zero":fmt(b1/b2*100)+"%");
- const c1=num("c1"),c2=num("c2");$("r3").textContent=(isNaN(c1)||isNaN(c2))?"Enter both numbers":(c1===0?"Old value cannot be zero":fmt((c2-c1)/Math.abs(c1)*100)+"% "+(c2>=c1?"increase":"decrease"));
- const d1=num("d1"),d2=num("d2");$("r4").textContent=(isNaN(d1)||isNaN(d2))?"Enter both numbers":fmt(d1*(1+d2/100));
- const e1=num("e1"),e2=num("e2"),e3=num("e3");
- if([e1,e2,e3].some(isNaN)){$("r5").textContent="Enter all numbers";$("r5detail").textContent="";}
- else{const disc=e1*(1-e2/100),final=disc*(1+e3/100);$("r5").textContent="₹"+fmt(final);$("r5detail").textContent="After discount: ₹"+fmt(disc)+" · Tax added: ₹"+fmt(final-disc);}
-}
-document.querySelectorAll("input").forEach(i=>i.addEventListener("input",calc));
-function load(){try{return JSON.parse(localStorage.getItem("pct-history")||"[]");}catch(e){return[];}}
-function render(){const h=load();$("history").innerHTML=h.length?h.map(x=>"<li>"+x.replace(/</g,"&lt;")+"</li>").join(""):"<li>No saved calculations yet.</li>";}
-$("save").onclick=()=>{const line=new Date().toLocaleTimeString()+" — "+$("r1").textContent+" | "+$("r2").textContent+" | "+$("r3").textContent+" | "+$("r4").textContent;
- const h=load();h.unshift(line);localStorage.setItem("pct-history",JSON.stringify(h.slice(0,20)));render();$("msg").textContent="Saved locally.";};
-$("clear").onclick=()=>{localStorage.removeItem("pct-history");render();};
-calc();render();
-</script></body></html>
+<script src="script.js"></script>
+</body></html>
